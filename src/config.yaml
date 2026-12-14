@@ -1,0 +1,72 @@
+site:
+  name: PRM Engenharia
+  site: 'https://engenhariaprm.com'
+  base: '/'
+  trailingSlash: true
+
+  googleSiteVerificationId: null
+
+# Default SEO metadata
+metadata:
+  title:
+    default: PRM Engenharia | Projetos, Gestão de Obras e Construção Civil
+    template: '%s | PRM Engenharia'
+  description: 'PRM Engenharia: projetos arquitetônicos, gestão de obras, construção civil e regularizações, com acompanhamento da obra em tempo real pelo Portal do Cliente.'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: PRM Engenharia
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+  twitter:
+    handle: null
+    site: null
+    cardType: summary_large_image
+
+i18n:
+  language: pt-BR
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+    postsPerPage: 8
+
+    post:
+      isEnabled: false
+      permalink: '/%slug%'
+      robots:
+        index: true
+
+    list:
+      isEnabled: false
+      pathname: 'blog'
+      robots:
+        index: true
+
+    category:
+      isEnabled: false
+      pathname: 'category'
+      robots:
+        index: true
+
+    tag:
+      isEnabled: false
+      pathname: 'tag'
+      robots:
+        index: false
+
+    isRelatedPostsEnabled: false
+    relatedPostsCount: 4
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: 'G-9D5K8TBPE7'
+
+ui:
+  theme: 'light:only'

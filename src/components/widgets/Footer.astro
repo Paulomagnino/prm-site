@@ -1,0 +1,105 @@
+---
+import { Icon } from 'astro-icon/components';
+import Logo from '~/components/Logo.astro';
+import { getHomePermalink } from '~/utils/permalinks';
+import { CONTACT, whatsappLink } from '~/navigation';
+
+interface Link {
+  text?: string;
+  href?: string;
+}
+
+interface Links {
+  title?: string;
+  links: Array<Link>;
+}
+
+export interface Props {
+  links: Array<Links>;
+  secondaryLinks: Array<Link>;
+}
+
+const { links = [], secondaryLinks = [] } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="relative not-prose bg-[#1A1F29] text-slate-300">
+  <div class="h-1 w-full bg-gradient-to-r from-[#E2B842] via-[#C99A1E] to-[#E2B842]" aria-hidden="true"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-12 gap-8 py-12 md:py-16">
+      <div class="col-span-12 lg:col-span-5">
+        <a href={getHomePermalink()} class="inline-block" aria-label="PRM Engenharia, página inicial">
+          <Logo variant="dark" class="h-12 w-auto" />
+        </a>
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
+          Engenharia, gestão e construção com transparência do projeto à entrega das chaves, e acompanhamento da obra em
+          tempo real pelo Portal do Cliente.
+        </p>
+      </div>
+
+      {
+        links.map(({ title, links }) => (
+          <div class="col-span-6 md:col-span-4 lg:col-span-2">
+            <div class="font-heading font-semibold text-white mb-4 text-sm uppercase tracking-wider">{title}</div>
+            <ul class="space-y-3 text-sm">
+              {links.map(({ text, href }) => (
+                <li>
+                  <a class="text-slate-400 hover:text-[#E2B842] transition" href={href}>
+                    {text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+
+      <div class="col-span-12 md:col-span-4 lg:col-span-3">
+        <div class="font-heading font-semibold text-white mb-4 text-sm uppercase tracking-wider">Fale conosco</div>
+        <ul class="space-y-3 text-sm">
+          <li>
+            <a class="flex items-center gap-2 text-slate-400 hover:text-[#E2B842] transition" href={CONTACT.phoneHref}>
+              <Icon name="tabler:phone" class="w-5 h-5 text-[#E2B842]" />
+              {CONTACT.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a
+              class="flex items-center gap-2 text-slate-400 hover:text-[#E2B842] transition"
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener"
+            >
+              <Icon name="tabler:brand-whatsapp" class="w-5 h-5 text-[#E2B842]" />
+              WhatsApp
+            </a>
+          </li>
+          <li>
+            <a
+              class="flex items-center gap-2 text-slate-400 hover:text-[#E2B842] transition break-all"
+              href={`mailto:${CONTACT.email}`}
+            >
+              <Icon name="tabler:mail" class="w-5 h-5 shrink-0 text-[#E2B842]" />
+              {CONTACT.email}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="flex flex-col md:flex-row gap-3 md:items-center md:justify-between border-t border-white/10 py-6 text-xs text-slate-500"
+    >
+      <p>© {year} PRM Engenharia. Todos os direitos reservados.</p>
+      <div class="flex gap-4">
+        {
+          secondaryLinks.map(({ text, href }) => (
+            <a class="hover:text-[#E2B842] transition" href={href}>
+              {text}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</footer>

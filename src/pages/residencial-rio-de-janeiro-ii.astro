@@ -1,0 +1,106 @@
+---
+import { link } from '~/utils/link';
+import Layout from '~/layouts/PageLayout.astro';
+import { Icon } from 'astro-icon/components';
+import PrmHero from '~/components/widgets/PrmHero.astro';
+import Features from '~/components/widgets/Features.astro';
+import Content from '~/components/widgets/Content.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { whatsappLink } from '~/navigation';
+import { PHOTOS } from '~/data/media';
+
+const msg = 'Olá! Tenho interesse no Residencial Rio de Janeiro II e gostaria de mais informações.';
+
+const metadata = {
+  title: 'Residencial Rio de Janeiro II',
+  description:
+    'Residencial Rio de Janeiro II, lançamento da PRM Engenharia: casas inteligentes, sustentáveis e com design moderno. Fale com um consultor.',
+};
+---
+
+<Layout metadata={metadata}>
+  <PrmHero
+    badge="Lançamento exclusivo"
+    title='Residencial <span class="text-[#E2B842]">Rio de Janeiro II</span>'
+    subtitle="Descubra o futuro da moradia: casas inteligentes, sustentáveis e projetadas para oferecer o máximo de conforto para a sua família."
+    image={PHOTOS.casaModerna}
+    imageAlt="Casa moderna com fachada iluminada e jardim"
+    caption="Imagem meramente ilustrativa"
+  >
+    <Fragment slot="actions">
+      <a class="btn-gold" href={whatsappLink(msg)} target="_blank" rel="noopener">
+        <Icon name="tabler:brand-whatsapp" class="w-5 h-5 mr-2" />
+        Fale com um consultor
+      </a>
+      <a class="btn-ghost-light" href="#diferenciais">Ver diferenciais</a>
+    </Fragment>
+  </PrmHero>
+
+  <Features
+    id="diferenciais"
+    tagline="Diferenciais"
+    title="Pensado para a rotina da sua família"
+    columns={3}
+    items={[
+      {
+        title: 'Design moderno',
+        description: 'Arquitetura contemporânea, ambientes integrados e iluminação natural.',
+        icon: 'tabler:home-2',
+      },
+      {
+        title: 'Sustentabilidade',
+        description: 'Soluções construtivas pensadas para eficiência e menor impacto ambiental.',
+        icon: 'tabler:leaf',
+      },
+      {
+        title: 'Localização premium',
+        description: 'Um endereço escolhido para unir praticidade e qualidade de vida.',
+        icon: 'tabler:map-pin',
+      },
+      {
+        title: 'Casas inteligentes',
+        description: 'Infraestrutura preparada para tecnologia e automação residencial.',
+        icon: 'tabler:device-mobile',
+      },
+      {
+        title: 'Conforto',
+        description: 'Projeto focado em bem-estar, ventilação e aproveitamento dos espaços.',
+        icon: 'tabler:armchair',
+      },
+      {
+        title: 'Construído pela PRM',
+        description: 'Engenharia, gestão e execução da mesma equipe, com acompanhamento próximo.',
+        icon: 'tabler:building',
+      },
+    ]}
+  />
+
+  <Content
+    tagline="Interiores"
+    title="Espaços que acolhem"
+    subtitle="Ambientes amplos e integrados, prontos para receber a família e os amigos."
+    items={[
+      { title: 'Planta funcional e bem distribuída', icon: 'tabler:check' },
+      { title: 'Integração entre sala, cozinha e área externa', icon: 'tabler:check' },
+      { title: 'Acabamento de qualidade', icon: 'tabler:check' },
+    ]}
+    image={{ src: PHOTOS.interior, alt: 'Sala de estar ampla e integrada (imagem meramente ilustrativa)', aspect: '4/3' }}
+    callToAction={{ text: 'Quero receber informações', href: whatsappLink(msg), target: '_blank', icon: 'tabler:brand-whatsapp', variant: 'primary' }}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-slate-50"></div>
+    </Fragment>
+  </Content>
+
+  <CallToAction
+    title="Quer saber mais sobre o Rio de Janeiro II?"
+    subtitle="Fale com um consultor da PRM e receba todas as informações sobre o empreendimento."
+    actions={[
+      { variant: 'primary', text: 'Falar com um consultor', href: whatsappLink(msg), target: '_blank', icon: 'tabler:brand-whatsapp' },
+      { variant: 'secondary', text: 'Enviar mensagem', href: link('/contato/'), icon: 'tabler:mail' },
+    ]}
+  />
+  <p class="max-w-7xl mx-auto px-4 sm:px-6 pb-10 text-xs text-muted">
+    Imagens meramente ilustrativas. Informações sujeitas a alteração sem aviso prévio.
+  </p>
+</Layout>

@@ -1,0 +1,54 @@
+---
+// Identidade visual PRM Engenharia: grafite do logotipo + dourado da coluna.
+// Fontes carregadas do Google Fonts em Layout.astro.
+---
+
+<style is:inline>
+  :root {
+    --aw-font-sans: 'Inter';
+    --aw-font-serif: 'Inter';
+    --aw-font-heading: 'Montserrat';
+
+    --aw-color-primary: rgb(43 50 64); /* grafite escuro #2B3240 */
+    --aw-color-secondary: rgb(72 80 96); /* grafite do logo #485060 */
+    --aw-color-accent: rgb(176 135 24); /* dourado escurecido p/ texto #B08718 */
+    --aw-color-link: rgb(43 50 64);
+
+    --aw-color-text-heading: rgb(26 31 41);
+    --aw-color-text-default: rgb(38 44 56);
+    --aw-color-text-muted: rgb(38 44 56 / 72%);
+    --aw-color-bg-page: rgb(255 255 255);
+
+    --aw-color-bg-page-dark: rgb(24 28 37);
+
+    --prm-gold: #e2b842;
+    --prm-gold-dark: #c99a1e;
+    --prm-graphite: #485060;
+    --prm-ink: #1a1f29;
+
+    ::selection {
+      background-color: #f6e7b8;
+      color: #1a1f29;
+    }
+  }
+
+  .dark {
+    --aw-font-sans: 'Inter';
+    --aw-font-serif: 'Inter';
+    --aw-font-heading: 'Montserrat';
+
+    --aw-color-primary: rgb(226 184 66);
+    --aw-color-secondary: rgb(201 154 30);
+    --aw-color-accent: rgb(226 184 66);
+
+    --aw-color-text-heading: rgb(247, 248, 248);
+    --aw-color-text-default: rgb(229 233 240);
+    --aw-color-text-muted: rgb(229 233 240 / 70%);
+    --aw-color-bg-page: rgb(24 28 37);
+
+    ::selection {
+      background-color: #e2b842;
+      color: #1a1f29;
+    }
+  }
+</style>

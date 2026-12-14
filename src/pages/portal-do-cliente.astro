@@ -1,0 +1,85 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { Icon } from 'astro-icon/components';
+import PortalShowcase from '~/components/widgets/PortalShowcase.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import { PORTAL_LOGIN, whatsappLink } from '~/navigation';
+
+const metadata = {
+  title: 'Portal do Cliente',
+  description:
+    'Acompanhe a sua obra em tempo real: progresso, cronograma, diário de obra, fotos e documentos financeiros no Portal do Cliente da PRM Engenharia.',
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="relative bg-slate-50 not-prose">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-20 text-center">
+      <p class="text-sm font-semibold uppercase tracking-[0.18em] text-accent">Exclusivo para clientes PRM</p>
+      <h1 class="mt-3 text-4xl md:text-5xl font-extrabold tracking-tight text-heading">Portal do Cliente</h1>
+      <p class="mt-5 text-lg md:text-xl text-muted max-w-2xl mx-auto">
+        Acompanhe a sua obra com transparência total: fotos, cronogramas, diário de obra e documentos financeiros, de
+        qualquer lugar.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+        <a class="btn-primary" href={PORTAL_LOGIN}>
+          <Icon name="tabler:lock" class="w-5 h-5 mr-2" />
+          Entrar no portal
+        </a>
+        <a class="btn" href={whatsappLink('Olá! Sou cliente da PRM e preciso de ajuda com o acesso ao Portal do Cliente.')} target="_blank" rel="noopener">
+          <Icon name="tabler:help" class="w-5 h-5 mr-2" />
+          Ajuda com o acesso
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <PortalShowcase showButton={false} />
+
+  <Steps2
+    tagline="Como acessar"
+    title="Três passos para acompanhar a sua obra"
+    items={[
+      {
+        title: '1. Receba o seu acesso',
+        description: 'Ao iniciar a obra, a equipe da PRM libera o seu usuário e senha.',
+        icon: 'tabler:user-check',
+      },
+      {
+        title: '2. Entre pelo site',
+        description: 'Clique em “Área do Cliente”, no topo de qualquer página, e informe os seus dados.',
+        icon: 'tabler:login',
+      },
+      {
+        title: '3. Acompanhe tudo',
+        description: 'Consulte etapas, cronograma, diário de obra, fotos e documentos sempre que quiser.',
+        icon: 'tabler:chart-bar',
+      },
+    ]}
+  />
+
+  <FAQs
+    tagline="Dúvidas"
+    title="Perguntas sobre o portal"
+    items={[
+      {
+        title: 'Esqueci a minha senha. O que faço?',
+        description:
+          'Use a opção “Esqueceu a senha?” na tela de login ou fale com a nossa equipe pelo WhatsApp.',
+      },
+      {
+        title: 'Posso acessar pelo celular?',
+        description: 'Sim. O portal funciona no navegador do celular, do tablet e do computador.',
+      },
+      {
+        title: 'Com que frequência a obra é atualizada?',
+        description: 'A equipe registra o andamento ao longo da obra, e você acompanha cada atualização pelo portal.',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-slate-50"></div>
+    </Fragment>
+  </FAQs>
+</Layout>

@@ -1,0 +1,66 @@
+---
+import Image from '~/components/common/Image.astro';
+
+export interface Props {
+  badge?: string;
+  title: string;
+  subtitle?: string;
+  image: string;
+  imageAlt: string;
+  /** Altura: `full` para a home, `compact` para páginas internas. */
+  size?: 'full' | 'compact';
+  caption?: string;
+}
+
+const { badge, title, subtitle, image, imageAlt, size = 'compact', caption } = Astro.props;
+---
+
+<section class:list={['relative isolate overflow-hidden bg-[#1A1F29] not-prose', size === 'full' ? 'min-h-[86vh] flex items-center' : '']}>
+  <Image
+    src={image}
+    alt={imageAlt}
+    layout="cover"
+    widths={[640, 960, 1280, 1920]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 -z-10 h-full w-full object-cover"
+  />
+  <div
+    class="absolute inset-0 -z-10 bg-gradient-to-r from-[#1A1F29]/95 via-[#1A1F29]/80 to-[#1A1F29]/35"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-[#1A1F29]/60 to-transparent" aria-hidden="true">
+  </div>
+
+  <div class:list={['relative w-full max-w-7xl mx-auto px-4 sm:px-6', size === 'full' ? 'py-20 md:py-28' : 'py-16 md:py-24']}>
+    <div class="max-w-3xl">
+      {
+        badge && (
+          <span class="inline-flex items-center gap-2 rounded-full border border-[#E2B842]/40 bg-[#E2B842]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#E2B842]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#E2B842]" />
+            {badge}
+          </span>
+        )
+      }
+      <h1
+        class:list={[
+          'mt-6 font-heading font-extrabold tracking-tight text-white leading-[1.08]',
+          size === 'full' ? 'text-4xl sm:text-5xl lg:text-6xl' : 'text-4xl md:text-5xl',
+        ]}
+        set:html={title}
+      />
+      {subtitle && <p class="mt-6 text-lg md:text-xl leading-relaxed text-slate-300 max-w-2xl" set:html={subtitle} />}
+      {
+        Astro.slots.has('actions') && (
+          <div class="mt-10 flex flex-col sm:flex-row gap-4">
+            <slot name="actions" />
+          </div>
+        )
+      }
+      <slot />
+    </div>
+  </div>
+  {caption && <p class="absolute bottom-3 right-4 text-[11px] text-white/60">{caption}</p>}
+</section>

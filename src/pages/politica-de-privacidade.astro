@@ -1,0 +1,43 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { CONTACT } from '~/navigation';
+
+const metadata = {
+  title: 'Política de Privacidade',
+  description: 'Como o site da PRM Engenharia trata dados pessoais e cookies.',
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="max-w-3xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+    <h1 class="text-4xl font-extrabold tracking-tight text-heading">Política de Privacidade</h1>
+    <div class="prose prose-slate mt-8 max-w-none">
+      <p>
+        Esta página explica, de forma simples, como o site <strong>engenhariaprm.com</strong> trata as informações dos
+        visitantes, em respeito à Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
+      </p>
+      <h2>Formulário de orçamento</h2>
+      <p>
+        O formulário da página de contato não armazena dados no site. As informações preenchidas são usadas apenas para
+        montar uma mensagem que é aberta no seu WhatsApp ou no seu aplicativo de e-mail, e só são enviadas à PRM
+        Engenharia se você decidir enviar a mensagem.
+      </p>
+      <h2>Portal do Cliente</h2>
+      <p>
+        O Portal do Cliente é de uso exclusivo de clientes da PRM Engenharia, com acesso por usuário e senha. As
+        informações da obra disponibilizadas no portal são usadas para a prestação dos serviços contratados.
+      </p>
+      <h2>Cookies e estatísticas de acesso</h2>
+      <p>
+        Usamos o Google Analytics para entender, de forma agregada, como o site é utilizado (por exemplo, quais páginas
+        são mais visitadas). Essa ferramenta pode utilizar cookies. Você pode bloquear ou apagar cookies nas
+        configurações do seu navegador.
+      </p>
+      <h2>Seus direitos</h2>
+      <p>
+        Você pode solicitar informações, correção ou exclusão dos seus dados pessoais tratados pela PRM Engenharia pelo
+        e-mail <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
+      </p>
+    </div>
+  </section>
+</Layout>

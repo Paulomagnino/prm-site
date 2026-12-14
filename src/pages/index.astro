@@ -1,0 +1,244 @@
+---
+import { link } from '~/utils/link';
+import Layout from '~/layouts/PageLayout.astro';
+import { Icon } from 'astro-icon/components';
+
+import PrmHero from '~/components/widgets/PrmHero.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Content from '~/components/widgets/Content.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import PortalShowcase from '~/components/widgets/PortalShowcase.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+
+import { CONTACT, whatsappLink } from '~/navigation';
+import { PHOTOS, RENDER } from '~/data/media';
+import { SITE } from 'astrowind:config';
+
+const metadata = {
+  title: 'PRM Engenharia | Projetos, Gestão de Obras e Construção Civil',
+  ignoreTitleTemplate: true,
+  description:
+    'Projetos arquitetônicos, gestão de obras, construção civil e regularizações. Acompanhe sua obra em tempo real pelo Portal do Cliente da PRM Engenharia.',
+};
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'GeneralContractor',
+    '@id': `${SITE?.site}/#organization`,
+    name: 'PRM Engenharia',
+    url: SITE?.site,
+    telephone: '+55-34-99236-4839',
+    email: CONTACT.email,
+    description:
+      'Engenharia, projetos arquitetônicos, gestão de obras, construção civil e regularização de obras.',
+  },
+];
+
+const highlights = [
+  { value: '150+', label: 'projetos entregues' },
+  { value: '10+', label: 'anos de experiência' },
+  { value: '24h', label: 'acesso ao Portal do Cliente' },
+];
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={structuredData} />
+
+  <PrmHero
+    size="full"
+    badge="Engenharia · Gestão · Construção"
+    title='Engenharia sólida, <span class="text-[#E2B842]">obra transparente.</span>'
+    subtitle="Do projeto à entrega das chaves, a PRM Engenharia planeja, executa e regulariza a sua obra, e você acompanha cada etapa em tempo real pelo Portal do Cliente."
+    image={PHOTOS.equipeObra}
+    imageAlt="Equipe de engenharia reunida em um canteiro de obras"
+  >
+    <Fragment slot="actions">
+      <a class="btn-gold" href={link('/contato/')}>
+        Solicitar orçamento
+        <Icon name="tabler:arrow-right" class="w-5 h-5 ml-2" />
+      </a>
+      <a class="btn-ghost-light" href={whatsappLink()} target="_blank" rel="noopener">
+        <Icon name="tabler:brand-whatsapp" class="w-5 h-5 mr-2" />
+        Falar no WhatsApp
+      </a>
+    </Fragment>
+    <dl class="mt-14 grid grid-cols-3 gap-4 max-w-xl border-t border-white/15 pt-8">
+      {
+        highlights.map((h) => (
+          <div>
+            <dt class="sr-only">{h.label}</dt>
+            <dd class="font-heading text-3xl md:text-4xl font-extrabold text-white">{h.value}</dd>
+            <dd class="mt-1 text-xs md:text-sm text-slate-400">{h.label}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </PrmHero>
+
+  <Features2
+    id="servicos"
+    tagline="O que fazemos"
+    title="Soluções completas de engenharia"
+    subtitle="Atuamos em todas as etapas da sua obra, do planejamento à entrega das chaves."
+    columns={4}
+    items={[
+      {
+        title: 'Projetos arquitetônicos',
+        description: 'Projetos inovadores e funcionais para empreendimentos residenciais e comerciais.',
+        icon: 'tabler:ruler-2',
+        href: link('/servicos/#projetos'),
+      },
+      {
+        title: 'Gestão de obras',
+        description: 'Controle de prazos, custos e qualidade com metodologia própria de acompanhamento.',
+        icon: 'tabler:clipboard-check',
+        href: link('/servicos/#gestao'),
+      },
+      {
+        title: 'Construção civil',
+        description: 'Execução com mão de obra qualificada e materiais de primeira linha.',
+        icon: 'tabler:building-skyscraper',
+        href: link('/servicos/#construcao'),
+      },
+      {
+        title: 'Regularizações',
+        description: 'Regularização de obras e documentação junto aos órgãos competentes.',
+        icon: 'tabler:file-certificate',
+        href: link('/servicos/#regularizacoes'),
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-slate-50"></div>
+    </Fragment>
+  </Features2>
+
+  <Content
+    tagline="Sobre a PRM"
+    title="Construindo o futuro sólido há mais de uma década"
+    items={[
+      {
+        title: 'Engenharia de ponta',
+        description: 'Projetos complexos transformados em realidade, com técnica e planejamento desde o primeiro dia.',
+        icon: 'tabler:check',
+      },
+      {
+        title: 'Gestão eficiente',
+        description: 'Prazos, custos e qualidade controlados de perto, com informação clara para o cliente.',
+        icon: 'tabler:check',
+      },
+      {
+        title: 'Acabamento impecável',
+        description: 'Especialistas dedicados a entregar não apenas obras, mas sonhos realizados.',
+        icon: 'tabler:check',
+      },
+    ]}
+    image={{ src: RENDER, alt: 'Projeto arquitetônico de edifício residencial com jardins nas varandas', aspect: '4/3' }}
+    callToAction={{ text: 'Conheça a PRM', href: link('/sobre/'), icon: 'tabler:arrow-right', variant: 'primary' }}
+  />
+
+  <PortalShowcase id="portal" />
+
+  <Content
+    isReversed
+    tagline="Lançamento exclusivo"
+    title="Residencial Rio de Janeiro II"
+    subtitle="Casas inteligentes, sustentáveis e projetadas para oferecer o máximo de conforto para a sua família."
+    items={[
+      { title: 'Design moderno', description: 'Arquitetura contemporânea e ambientes integrados.', icon: 'tabler:home-2' },
+      {
+        title: 'Sustentabilidade',
+        description: 'Soluções pensadas para eficiência e menor impacto ambiental.',
+        icon: 'tabler:leaf',
+      },
+      {
+        title: 'Localização premium',
+        description: 'Um endereço pensado para a rotina da sua família.',
+        icon: 'tabler:map-pin',
+      },
+    ]}
+    image={{ src: PHOTOS.casaModerna, alt: 'Casa moderna com fachada iluminada e jardim (imagem ilustrativa)', aspect: '4/3' }}
+    callToAction={{
+      text: 'Conhecer o empreendimento',
+      href: link('/residencial-rio-de-janeiro-ii/'),
+      icon: 'tabler:arrow-right',
+      variant: 'primary',
+    }}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-slate-50"></div>
+    </Fragment>
+  </Content>
+
+  <Steps2
+    tagline="Como trabalhamos"
+    title="Da primeira conversa à entrega das chaves"
+    items={[
+      {
+        title: '1. Conversa e diagnóstico',
+        description: 'Entendemos sua necessidade, o terreno ou imóvel e o orçamento disponível.',
+        icon: 'tabler:messages',
+      },
+      {
+        title: '2. Projeto e orçamento',
+        description: 'Desenvolvemos o projeto e apresentamos um orçamento claro, com etapas e prazos.',
+        icon: 'tabler:ruler-measure',
+      },
+      {
+        title: '3. Execução com gestão',
+        description: 'Obra executada com acompanhamento técnico e atualizações no Portal do Cliente.',
+        icon: 'tabler:helmet',
+      },
+      {
+        title: '4. Entrega e regularização',
+        description: 'Entregamos a obra pronta e cuidamos da documentação junto aos órgãos competentes.',
+        icon: 'tabler:key',
+      },
+    ]}
+  />
+
+  <FAQs
+    id="duvidas"
+    tagline="Dúvidas frequentes"
+    title="Perguntas frequentes"
+    schema
+    items={[
+      {
+        title: 'Como solicito um orçamento?',
+        description: `Pela página de contato, pelo WhatsApp ${CONTACT.phoneDisplay} ou pelo e-mail ${CONTACT.email}. Conte um pouco sobre a sua obra e retornamos com os próximos passos.`,
+      },
+      {
+        title: 'A PRM atende obras residenciais e comerciais?',
+        description:
+          'Sim. Desenvolvemos projetos e executamos obras para empreendimentos residenciais e comerciais.',
+      },
+      {
+        title: 'Como funciona o Portal do Cliente?',
+        description:
+          'Cada cliente recebe um acesso para acompanhar a própria obra: progresso das etapas, cronograma, diário de obra, fotos e documentos financeiros, de qualquer lugar.',
+      },
+      {
+        title: 'Vocês fazem a regularização de obras já construídas?',
+        description:
+          'Sim. Cuidamos da regularização de obras e da documentação junto aos órgãos competentes. Fale com a nossa equipe para avaliarmos o seu caso.',
+      },
+      {
+        title: 'Como recebo o acesso ao Portal do Cliente?',
+        description:
+          'O acesso é liberado pela equipe da PRM quando a sua obra começa. Se você já é cliente e está com dificuldade para entrar, fale conosco pelo WhatsApp.',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="Pronto para tirar seu projeto do papel?"
+    subtitle="Nossa equipe está pronta para encontrar a melhor solução para a sua obra. Solicite um orçamento sem compromisso."
+    actions={[
+      { variant: 'primary', text: 'Solicitar orçamento', href: link('/contato/'), icon: 'tabler:arrow-right' },
+      { variant: 'secondary', text: 'Falar no WhatsApp', href: whatsappLink(), target: '_blank', icon: 'tabler:brand-whatsapp' },
+    ]}
+  />
+</Layout>

@@ -1,0 +1,46 @@
+---
+export interface Props {
+  /** `dark` para uso sobre fundos escuros (texto claro). */
+  variant?: 'light' | 'dark';
+  class?: string;
+}
+const { variant = 'light', class: className = 'h-10 md:h-11 w-auto' } = Astro.props;
+const text = variant === 'dark' ? '#F3F4F6' : '#485060';
+---
+
+<svg
+  class={className}
+  viewBox="0 0 300 104"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="PRM Engenharia"
+>
+  <title>PRM Engenharia</title>
+  <g fill="#E2B842">
+    <rect x="0" y="4" width="80" height="10" rx="1" />
+    <rect x="7" y="18" width="66" height="5" rx="1" />
+    <rect x="13" y="27" width="13" height="50" rx="1" />
+    <rect x="33.5" y="27" width="13" height="50" rx="1" />
+    <rect x="54" y="27" width="13" height="50" rx="1" />
+    <rect x="7" y="81" width="66" height="5" rx="1" />
+    <rect x="0" y="90" width="80" height="10" rx="1" />
+  </g>
+  <text
+    x="94"
+    y="71"
+    fill={text}
+    font-family="Montserrat, 'Arial Black', Arial, sans-serif"
+    font-weight="800"
+    font-size="78"
+    letter-spacing="-1">PRM</text
+  >
+  <text
+    x="97"
+    y="99"
+    fill={text}
+    font-family="Montserrat, Arial, sans-serif"
+    font-weight="600"
+    font-size="16.5"
+    letter-spacing="6.6">ENGENHARIA</text
+  >
+</svg>

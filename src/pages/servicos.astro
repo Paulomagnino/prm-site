@@ -1,0 +1,104 @@
+---
+import { link } from '~/utils/link';
+import Layout from '~/layouts/PageLayout.astro';
+import { Icon } from 'astro-icon/components';
+import PrmHero from '~/components/widgets/PrmHero.astro';
+import Content from '~/components/widgets/Content.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { whatsappLink } from '~/navigation';
+import { PHOTOS, RENDER } from '~/data/media';
+
+const metadata = {
+  title: 'Serviços de engenharia',
+  description:
+    'Projetos arquitetônicos, gestão de obras, construção civil e regularização de obras. Conheça os serviços da PRM Engenharia.',
+};
+---
+
+<Layout metadata={metadata}>
+  <PrmHero
+    badge="Serviços"
+    title="Engenharia completa para a sua obra"
+    subtitle="Uma única equipe responsável pelo projeto, pela execução e pela documentação, com informação clara em cada etapa."
+    image={PHOTOS.estrutura}
+    imageAlt="Profissionais trabalhando na armação de uma estrutura de concreto, vista de cima"
+  >
+    <Fragment slot="actions">
+      <a class="btn-gold" href={link('/contato/')}>
+        Solicitar orçamento
+        <Icon name="tabler:arrow-right" class="w-5 h-5 ml-2" />
+      </a>
+    </Fragment>
+  </PrmHero>
+
+  <Content
+    id="projetos"
+    tagline="01 · Projetos"
+    title="Projetos arquitetônicos"
+    subtitle="Design inovador e funcional para empreendimentos residenciais e comerciais."
+    items={[
+      { title: 'Estudo de viabilidade e programa de necessidades', icon: 'tabler:check' },
+      { title: 'Projeto arquitetônico e compatibilização com os projetos complementares', icon: 'tabler:check' },
+      { title: 'Soluções pensadas para conforto, eficiência e custo de execução', icon: 'tabler:check' },
+    ]}
+    image={{ src: PHOTOS.projeto, alt: 'Profissional desenhando um projeto técnico sobre a prancheta', aspect: '4/3' }}
+  />
+
+  <Content
+    id="gestao"
+    isReversed
+    tagline="02 · Gestão"
+    title="Gestão de obras"
+    subtitle="Controle total de prazos, custos e qualidade com nossa metodologia de acompanhamento."
+    items={[
+      { title: 'Planejamento físico-financeiro e cronograma por etapas', icon: 'tabler:check' },
+      { title: 'Diário de obra, controle de compras e de fornecedores', icon: 'tabler:check' },
+      { title: 'Atualizações para o cliente pelo Portal do Cliente', icon: 'tabler:check' },
+    ]}
+    image={{ src: PHOTOS.equipeObra, alt: 'Equipe de engenharia em vistoria no canteiro de obras', aspect: '4/3' }}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-slate-50"></div>
+    </Fragment>
+  </Content>
+
+  <Content
+    id="construcao"
+    tagline="03 · Construção"
+    title="Construção civil"
+    subtitle="Execução com mão de obra qualificada e materiais de primeira linha."
+    items={[
+      { title: 'Obras residenciais e comerciais', icon: 'tabler:check' },
+      { title: 'Acompanhamento técnico durante toda a execução', icon: 'tabler:check' },
+      { title: 'Acabamento cuidadoso e entrega dentro do combinado', icon: 'tabler:check' },
+    ]}
+    image={{ src: RENDER, alt: 'Projeto de edifício residencial com varandas ajardinadas', aspect: '4/3' }}
+  />
+
+  <Content
+    id="regularizacoes"
+    isReversed
+    tagline="04 · Documentação"
+    title="Regularizações"
+    subtitle="Regularização de obras e documentação junto aos órgãos competentes."
+    items={[
+      { title: 'Levantamento da situação do imóvel e da documentação', icon: 'tabler:check' },
+      { title: 'Preparação e acompanhamento dos processos nos órgãos competentes', icon: 'tabler:check' },
+      { title: 'Orientação clara sobre etapas, prazos e custos', icon: 'tabler:check' },
+    ]}
+    image={{ src: PHOTOS.armacao, alt: 'Obra em andamento com estrutura e armações de aço', aspect: '4/3' }}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-slate-50"></div>
+    </Fragment>
+  </Content>
+
+  <CallToAction
+    title="Vamos conversar sobre a sua obra?"
+    subtitle="Conte o que você precisa e a nossa equipe retorna com os próximos passos."
+    actions={[
+      { variant: 'primary', text: 'Solicitar orçamento', href: link('/contato/'), icon: 'tabler:arrow-right' },
+      { variant: 'secondary', text: 'Falar no WhatsApp', href: whatsappLink(), target: '_blank', icon: 'tabler:brand-whatsapp' },
+    ]}
+  />
+</Layout>

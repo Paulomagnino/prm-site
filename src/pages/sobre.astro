@@ -1,0 +1,95 @@
+---
+import { link } from '~/utils/link';
+import Layout from '~/layouts/PageLayout.astro';
+import PrmHero from '~/components/widgets/PrmHero.astro';
+import Content from '~/components/widgets/Content.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import { whatsappLink } from '~/navigation';
+import { PHOTOS, RENDER } from '~/data/media';
+
+const metadata = {
+  title: 'Sobre a PRM Engenharia',
+  description:
+    'Há mais de uma década a PRM Engenharia transforma projetos em obras entregues, com engenharia de ponta, gestão eficiente e acabamento impecável.',
+};
+---
+
+<Layout metadata={metadata}>
+  <PrmHero
+    badge="Sobre nós"
+    title="Construindo o futuro sólido há mais de uma década"
+    subtitle="Transformamos projetos complexos em realidade com engenharia de ponta, gestão eficiente e acabamento impecável."
+    image={PHOTOS.execucao}
+    imageAlt="Profissional da construção civil trabalhando em uma obra"
+  />
+
+  <Content
+    tagline="Quem somos"
+    title="Mais do que obras: sonhos realizados"
+    items={[
+      {
+        title: 'Especialistas dedicados',
+        description: 'Nossa equipe é formada por profissionais que acompanham cada obra de perto, do projeto à entrega.',
+        icon: 'tabler:users',
+      },
+      {
+        title: 'Inovação e sustentabilidade',
+        description: 'Buscamos soluções técnicas modernas, eficientes e responsáveis com o meio ambiente.',
+        icon: 'tabler:bulb',
+      },
+      {
+        title: 'Transparência com o cliente',
+        description: 'Com o Portal do Cliente, o dono da obra acompanha prazos, custos e documentos em tempo real.',
+        icon: 'tabler:eye',
+      },
+    ]}
+    image={{ src: RENDER, alt: 'Projeto arquitetônico de edifício residencial', aspect: '4/3' }}
+  />
+
+  <Stats
+    title="A PRM em números"
+    stats={[
+      { title: 'Projetos entregues', amount: '150+' },
+      { title: 'Anos de experiência', amount: '10+' },
+      { title: 'Frentes de atuação', amount: '4' },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-slate-50"></div>
+    </Fragment>
+  </Stats>
+
+  <Features2
+    tagline="Nossos valores"
+    title="O que guia o nosso trabalho"
+    columns={3}
+    items={[
+      {
+        title: 'Excelência técnica',
+        description: 'Rigor de engenharia em cada decisão, do cálculo ao acabamento.',
+        icon: 'tabler:award',
+      },
+      {
+        title: 'Compromisso com prazos',
+        description: 'Planejamento detalhado para entregar o que foi combinado.',
+        icon: 'tabler:clock-check',
+      },
+      {
+        title: 'Relação de confiança',
+        description: 'Comunicação aberta e informação disponível para o cliente a qualquer momento.',
+        icon: 'tabler:heart-handshake',
+      },
+    ]}
+  />
+
+  <CallToAction
+    title="Vamos construir juntos?"
+    subtitle="Fale com a nossa equipe e conte sobre o seu projeto."
+    actions={[
+      { variant: 'primary', text: 'Solicitar orçamento', href: link('/contato/'), icon: 'tabler:arrow-right' },
+      { variant: 'secondary', text: 'Falar no WhatsApp', href: whatsappLink(), target: '_blank', icon: 'tabler:brand-whatsapp' },
+    ]}
+  />
+</Layout>
