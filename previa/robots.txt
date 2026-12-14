@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /dashboard/
+Disallow: /client/
+
+
+Sitemap: https://engenhariaprm.com/previa-prm/sitemap-index.xml
